@@ -7,8 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include_directories(include)
 
 FILE(GLOB ALG_CPP src/alg_*.cpp)
-add_executable(prog1 src/part1.cpp ${ALG_CPP})
-add_executable(prog2 src/part2.cpp ${ALG_CPP})
+add_executable(prog1 src/project.cpp ${ALG_CPP})
 
 Include(FetchContent)
 
@@ -20,11 +19,5 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(Catch2)
 
-add_executable(tester1 test/tester1.cpp ${ALG_CPP})
-target_link_libraries(tester1 PRIVATE Catch2::Catch2WithMain)
-
-add_executable(tester2 test/tester2.cpp ${ALG_CPP})
-target_link_libraries(tester2 PRIVATE Catch2::Catch2WithMain)
-
-# So `make tester` (as documented in the README) builds both testers at once.
-add_custom_target(tester DEPENDS tester1 tester2)
+add_executable(tester test/tester.cpp ${ALG_CPP})
+target_link_libraries(tester PRIVATE Catch2::Catch2WithMain)
