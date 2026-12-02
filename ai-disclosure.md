@@ -1,1 +1,2 @@
-Discolose here if and how AI was used in this assignment.
+Used AI for the following:
+- To figure out a bug I had where the path thought it could go through walls...
